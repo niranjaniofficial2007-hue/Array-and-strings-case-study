@@ -1,0 +1,47 @@
+import java.util.Scanner;
+
+public class ArrayStringCaseStudy {
+    public static void main(String[] args) {
+        
+        // Array of student names
+        String[] students = {"Rahul", "Anita", "Karan", "Meena", "Suresh"};
+        
+        // 1. Display all names
+        System.out.println("Student List:");
+        for(String name : students) {
+            System.out.println(name);
+        }
+        
+        // 2. Count total students
+        System.out.println("\nTotal Students: " + students.length);
+        
+        // 3. Find longest name
+        String longest = students[0];
+        for(String name : students) {
+            if(name.length() > longest.length()) {
+                longest = name;
+            }
+        }
+        System.out.println("Longest Name: " + longest);
+        
+        // 4. Search for a name
+        Scanner sc = new Scanner(System.in);
+        System.out.print("\nEnter name to search: ");
+        String search = sc.nextLine();
+        
+        boolean found = false;
+        for(String name : students) {
+            if(name.equalsIgnoreCase(search)) {
+                found = true;
+                break;
+            }
+        }
+        
+        if(found)
+            System.out.println("Name found in the list.");
+        else
+            System.out.println("Name not found.");
+        
+        sc.close();
+    }
+}
